@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punjabi Product - 500 Taka</title>
+  <style>
+    /* ------------------------------
+       BASIC RESET & FONT
+       ------------------------------ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: #fff8f0; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      min-height: 100vh; 
+      padding: 20px; 
+    }
+    /* ------------------------------
+       PRODUCT CARD STYLE (PUNJABI THEME)
+       ------------------------------ */
+    .product-card { 
+      background: linear-gradient(135deg, #ff6b6b, #feca57); /* প BengalI রঙ married */ 
+      padding: 2.5rem 2rem; 
+      border-radius: 15px; 
+      color: #2d3436; 
+      text-align: center; 
+      width: 100%; 
+      max-width: 320px; 
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+      position: relative; 
+      overflow: hidden; 
+    }
+    .product-card::before { 
+      content: ''; 
+      position: absolute; 
+      top: 0; left: 0; right: 0; bottom: 0; 
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' opacity='0.3'%3E%3Cpath d='M0 0h30v30H0V0zm30-30v30h30V0z'/%3E%3C/g%3E%3C/svg%3E") repeat; 
+      pointer-events: none; 
+    }
+    .product-image { 
+      width: 120px; height: 120px; 
+      background: #fff; 
+      margin: 0 auto 1.5rem; 
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 3rem; 
+      color: #ff6b6b; 
+      margin-bottom: 1rem; 
+    }
+    .product-name { 
+      font-size: 1.4rem; 
+      margin-bottom: 0.5rem; 
+      font-weight: 600; 
+    }
+    .price { 
+      font-size: 2rem; 
+      color: #e53935; 
+      margin-bottom: 1.5rem; 
+      font-weight: bold; 
+    }
+    .add-to-cart { 
+      background: #1572b6; 
+      color: white; 
+      border: none; 
+      padding: 0.9rem 0; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-size: 1rem; 
+      width: 100%; 
+      margin-top: 1rem; 
+      transition: background 0.3s; 
+    }
+    .add-to-cart:hover { 
+      background: #1e88e5; 
+    }
+    /* Optional: small tag under price */
+    .currency { font-size: 0.8rem; color: #78909c; margin-left: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PRODUCT CARD ==================== -->
+  <div class="product-card">
+    <div class="product-image">🧣</div>
+    <div class="product-name">পunjabicollection</div>
+    <div class="price">500 <span class="currency">৳</span></div>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- ==================== PIXEL TRACKING SCRIPT ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1) আপনার ফेसবুক/মেটা Pixel ID বসিয়ে নিন নিচের লাইনে
+    // ---------------------------------------------------------
+    const PIXEL_ID = 'YOUR_PIXEL_ID_HERE';  // <-- এখানে যেকোনো সেরা ID দিন (যেমন: 1234567890)
+
+    // ---------------------------------------------------------
+    // 2) Add to Cart ক্লিক করলে ট্র্যাকিং হবে
+    // ---------------------------------------------------------
+    document.querySelector('.add-to-cart').addEventListener('click', function() {
+      // প্রোডাক্টের ডেটা তৈরি করা
+      const productData = {
+        product_id: 'punjabi_001',      // আপনার প্রোডাক্ট ID
+        price: 500,                     // দাম (টাকা)
+        currency: 'BDT',                // মুদ্রার নাম
+        quantity: 1
+      };
+
+      // পিক্সেলে AddToCart ইভেন্ট ফायर কর
+      trackPixel('AddToCart', productData);
+
+      // ব্যবহারকারী দেখাবে যে সাথে গadded হলো
+      alert('✅ প্রোডাক্ট কার্টে যোগ হয়েছে! ট্র্যাকিং ইভেন্ট পাঠানো হয়েছে।');
+    });
+
+    // ---------------------------------------------------------
+    // 3) পিক্সেল ট্র্যাকিং ফাংশন (সিম্পল ইমেজ লোডिंग করে)
+    // ---------------------------------------------------------
+    function trackPixel(eventName, data) {
+      // ফেসবুকের Standard Event URL তৈরি
+      // যেহেতু réelle Pixel ID না থাকলে আমরা কন্সোলে দেখি
+      const url = `https://www.facebook.com/tr?id=${PIXEL_ID}&ev=${eventName}`;
+      
+      // ঐচ্ছিক: মূল্য ও পণ্য আইডি যুক্ত করতে (যদি প্রয়োজন হয়)
+      // const fullUrl = `${url}&cd[price]=${data.price}&cd[currency]=${data.currency}&cd[content_name]=${data.product_name}`;
+      
+      // একটি হাইডেন IMG তৈরি করে ব্যাকগ্রাউন্ডে লোড কর (Pixel ফায়ার করার উপায়)
+      const pixel = new Image();
+      pixel.src = url;
+      pixel.style.display = 'none';
+      pixel.onload = function() {
+        console.log(`✅ Pixel fired: ${eventName}`, data);
+      };
+      pixel.onerror = function() {
+        console.warn('⚠️ Pixel failed to fire - check Pixel ID');
+      };
+      
+      // বডিতে যোগ করে রাখা (য�ggregate না হওয়া asegurar)
+      document.body.appendChild(pixel);
+      
+      // বিকল্প: ডিবাগমODEস হিসেবে কনসোল লগ
+      // real scenario এ delete বা comment করFall
+    }
+  </script>
+
+</body>
+</html>
